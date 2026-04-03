@@ -40,20 +40,27 @@ git clone https://github.com/titanwings/colleague-skill ~/.openclaw/workspace/sk
 ## 依赖安装
 
 ```bash
-# 基础（Python 3.9+）
-pip3 install pypinyin        # 中文姓名转拼音 slug（可选但推荐）
+# 基础依赖（推荐先装这个）
+pip3 install -r requirements.txt
 
-# 飞书浏览器方案（内部文档/需要登录权限的文档）
-pip3 install playwright
+# 扩展依赖（Slack / Playwright / Word / Excel）
+pip3 install -r requirements-optional.txt
+
+# 只有浏览器方案需要
 playwright install chromium  # 仅需安装 chromium，不需要完整 Chrome
 
 # 飞书 MCP 方案（公司授权文档，通过 App Token 读取）
 npm install -g feishu-mcp    # 需要 Node.js 16+
-
-# 其他格式支持（可选）
-pip3 install python-docx     # Word .docx 转文本
-pip3 install openpyxl        # Excel .xlsx 转 CSV
 ```
+
+### 依赖分层说明
+
+| 文件 | 用途 |
+|------|------|
+| `requirements.txt` | 基础运行依赖：核心 CLI、Skill 生成、API 采集器 |
+| `requirements-optional.txt` | 扩展依赖：Slack、Playwright、Word/Excel 解析 |
+
+如果你只是想先确认项目能跑，先装 `requirements.txt` 即可。
 
 ### 平台方案选择指南
 
@@ -216,6 +223,10 @@ knowledge/张三/
 ```bash
 cd ~/.claude/skills/create-colleague   # 或你的项目 .claude/skills/create-colleague
 
+# 建议先验证基础链路
+python3 tools/feishu_auto_collector.py --help
+python3 tools/dingtalk_auto_collector.py --help
+
 # 测试飞书解析器
 python3 tools/feishu_parser.py --help
 
@@ -228,6 +239,8 @@ python3 tools/email_parser.py --help
 # 列出已有同事 Skill
 python3 tools/skill_writer.py --action list --base-dir ./colleagues
 ```
+
+如果你还没有安装扩展依赖，`slack_auto_collector.py` 和浏览器方案相关命令会提示你补装对应依赖，这属于预期行为。
 
 ---
 

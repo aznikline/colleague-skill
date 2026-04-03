@@ -91,18 +91,40 @@ git clone https://github.com/titanwings/colleague-skill .claude/skills/create-co
 
 # 或安装到全局（所有项目都能用）
 git clone https://github.com/titanwings/colleague-skill ~/.claude/skills/create-colleague
+
+# 基础依赖（推荐先装这个）
+pip3 install -r .claude/skills/create-colleague/requirements.txt
+
+# 需要 Slack / 浏览器采集 / Word / Excel 支持时再装扩展依赖
+pip3 install -r .claude/skills/create-colleague/requirements-optional.txt
+
+# 仅浏览器方案需要
+playwright install chromium
 ```
 
 ### OpenClaw
 
 ```bash
 git clone https://github.com/titanwings/colleague-skill ~/.openclaw/workspace/skills/create-colleague
+
+# 基础依赖
+pip3 install -r ~/.openclaw/workspace/skills/create-colleague/requirements.txt
+
+# 扩展依赖（按需）
+pip3 install -r ~/.openclaw/workspace/skills/create-colleague/requirements-optional.txt
 ```
 
-### 依赖（可选）
+### 依赖
 
 ```bash
+# 基础依赖：核心 CLI、Skill 生成、API 采集器
 pip3 install -r requirements.txt
+
+# 扩展依赖：Slack / Playwright / Word / Excel 支持
+pip3 install -r requirements-optional.txt
+
+# 仅浏览器方案需要
+playwright install chromium
 ```
 
 > 飞书/钉钉自动采集需配置 App 凭证，详见 [INSTALL.md](INSTALL.md)
@@ -246,5 +268,4 @@ MIT License © [titanwings](https://github.com/titanwings)
 
 
 </div>
-
 

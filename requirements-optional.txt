@@ -1,0 +1,11 @@
+-r requirements.txt
+
+# Browser-based collectors
+playwright>=1.40.0
+
+# Slack auto collector
+slack-sdk>=3.27.0
+
+# Word/Excel parsing
+python-docx>=1.1.0
+openpyxl>=3.1.0
